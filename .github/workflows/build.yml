@@ -26,7 +26,7 @@ jobs:
       - name: Create project files
         run: |
           mkdir -p .
-          cat > settings.gradle.kts << 'AURA_EOF'
+          cat > settings.gradle << 'AURA_EOF'
           pluginManagement {
               repositories {
                   google()
@@ -41,13 +41,13 @@ jobs:
               }
           }
           rootProject.name = "AuraLauncher"
-          include(":app")
+          include ':app'
           AURA_EOF
           mkdir -p .
-          cat > build.gradle.kts << 'AURA_EOF'
+          cat > build.gradle << 'AURA_EOF'
           plugins {
-              id("com.android.application") version "8.5.2" apply false
-              id("org.jetbrains.kotlin.android") version "1.9.24" apply false
+              id 'com.android.application' version '8.5.2' apply false
+              id 'org.jetbrains.kotlin.android' version '1.9.24' apply false
           }
           AURA_EOF
           mkdir -p .
@@ -57,36 +57,36 @@ jobs:
           kotlin.code.style=official
           AURA_EOF
           mkdir -p app
-          cat > app/build.gradle.kts << 'AURA_EOF'
+          cat > app/build.gradle << 'AURA_EOF'
           plugins {
-              id("com.android.application")
-              id("org.jetbrains.kotlin.android")
+              id 'com.android.application'
+              id 'org.jetbrains.kotlin.android'
           }
 
           android {
-              namespace = "com.aura.launcher"
-              compileSdk = 34
+              namespace 'com.aura.launcher'
+              compileSdk 34
 
               defaultConfig {
-                  applicationId = "com.aura.launcher"
-                  minSdk = 24
-                  targetSdk = 34
-                  versionCode = 1
-                  versionName = "1.0"
+                  applicationId 'com.aura.launcher'
+                  minSdk 24
+                  targetSdk 34
+                  versionCode 1
+                  versionName '1.0'
               }
               compileOptions {
-                  sourceCompatibility = JavaVersion.VERSION_17
-                  targetCompatibility = JavaVersion.VERSION_17
+                  sourceCompatibility JavaVersion.VERSION_17
+                  targetCompatibility JavaVersion.VERSION_17
               }
               kotlinOptions {
-                  jvmTarget = "17"
+                  jvmTarget = '17'
               }
           }
 
           dependencies {
-              implementation("androidx.core:core-ktx:1.13.1")
-              implementation("androidx.appcompat:appcompat:1.7.0")
-              implementation("androidx.activity:activity-ktx:1.9.1")
+              implementation 'androidx.core:core-ktx:1.13.1'
+              implementation 'androidx.appcompat:appcompat:1.7.0'
+              implementation 'androidx.activity:activity-ktx:1.9.1'
           }
           AURA_EOF
           mkdir -p app/src/main
@@ -441,7 +441,7 @@ jobs:
           fi
 
       - name: Build APK
-        run: gradle assembleDebug --no-daemon
+        run: gradle assembleDebug --no-daemon || gradle assembleDebug --no-daemon
 
       - name: Publish APK as a release
         env:
